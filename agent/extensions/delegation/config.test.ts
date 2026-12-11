@@ -85,7 +85,7 @@ test("presets honor environment then session overrides; copilot cannot leak to a
   assert.ok(Object.values(getAgents()).every((agent) => agent.model.startsWith("github-copilot/")));
   assert.throws(() => resolveAgent("default", "openai/model"), /only permits/);
   setSubagentPreset("openai");
-  assert.equal(resolveAgent().model, "openai/gpt-6.1-sol");
+  assert.equal(resolveAgent().model, "openai/gpt-6.2-sol");
   assert.throws(() => setSubagentPreset("missing"), /Unknown agent preset/);
 });
 
